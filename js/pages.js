@@ -35,13 +35,13 @@
       const info = D.SUBJECTS.find((s) => s.name === name);
       const start = student.years.find((y) => y.marks[name] !== undefined);
       const diff = student.years[grade - 1].marks[name] - start.marks[name];
-      const change = start.grade === grade ? 'New' : '<span class="' + trendClass(diff) + '">' + signed(diff) + ' pts</span>' + (start.grade > 1 ? ' <small>since G' + start.grade + '</small>' : '');
+      const change = start.grade === grade ? 'New' : '<span class="' + trendClass(diff) + '">' + signed(diff) + ' percentage points</span>' + (start.grade > 1 ? ' <small>since G' + start.grade + '</small>' : ' <small>since G1</small>');
       return '<tr><td>' + info.icon + ' ' + name + '</td>' + picks.map((g) => {
         const v = student.years[g - 1].marks[name];
         return '<td>' + (v === undefined ? '–' : v + '%') + '</td>';
       }).join('') + '<td>' + change + '</td></tr>';
     });
-    return table(['Subject'].concat(picks.map((g) => 'G' + g), ['Change']), rows);
+    return table(['Subject'].concat(picks.map((g) => 'G' + g), ['Change (percentage points)']), rows);
   }
 
   function journey(years, selected) {
@@ -91,12 +91,12 @@
         '<div class="stats">' +
         stat('🎓', s.years.length, 'Years tracked', 'violet') + stat('📖', s.subjects, 'Subjects explored', 'green') +
         stat('⭐', s.skillsDeveloped, 'Skills at 60+', 'amber') + stat('🏆', s.activities, 'Co-curriculars', 'pink') +
-        stat('📈', signed(s.change), 'Points since Grade 1', 'blue') + '</div>' +
+        stat('📈', signed(s.change), 'Percentage points since Grade 1', 'blue') + '</div>' +
         '<div class="grid three">' +
         card('Academic Progress', chartBox('c-average', 'Overall average by grade')) +
         card('Skills Development', chartBox('c-skills', 'Skills radar')) +
         card('Key Growth Highlights', '<ul class="highlights">' +
-          '<li>📈 <b>' + signed(s.change) + ' points</b> in overall average</li>' +
+          '<li>📈 <b>' + signed(s.change) + ' percentage points</b> in overall average</li>' +
           '<li>📚 <b>' + s.newSubjects + '</b> new subjects introduced</li>' +
           '<li>👥 <b>' + s.activities + '</b> co-curriculars joined</li>' +
           '<li>⚡ <b>' + s.skillsDeveloped + ' of ' + D.SKILLS.length + '</b> skills rated 60 or higher</li>' +
@@ -132,7 +132,7 @@
         const diff = prev === undefined ? null : year.marks[name] - prev;
         return '<tr><td>' + name + '</td><td>' + (teacher
           ? '<input type="number" min="0" max="100" step="1" required name="' + name + '" value="' + year.marks[name] + '" aria-label="' + name + ' mark">'
-          : year.marks[name] + '%') + '</td><td>' + (diff === null ? '–' : '<span class="' + trendClass(diff) + '">' + signed(diff) + ' pts</span>') + '</td></tr>';
+          : year.marks[name] + '%') + '</td><td>' + (diff === null ? '–' : '<span class="' + trendClass(diff) + '">' + signed(diff) + ' percentage points</span>') + '</td></tr>';
       });
       const marksTable = table(['Subject', 'Mark', 'Change from previous grade'], marksRows);
 
@@ -244,7 +244,7 @@
         const added = prev ? Object.keys(y.marks).filter((k) => prev.marks[k] === undefined) : [];
         const started = y.activities.filter((a) => !prev || !prev.activities.some((p) => p.name === a.name)).map((a) => a.name);
         return '<li class="card"><h2>Grade ' + y.grade + ' · ' + m[0] + ' <small>' + y.year + '</small></h2><p>' + m[1] + '</p><ul>' +
-          '<li>Average ' + Calc.average(y) + '%' + (diff === null ? '' : ' (<span class="' + trendClass(diff) + '">' + signed(diff) + ' points</span>)') + ' · Attendance ' + Calc.attendance(y.attendance).rate + '%</li>' +
+          '<li>Average ' + Calc.average(y) + '%' + (diff === null ? '' : ' (<span class="' + trendClass(diff) + '">' + signed(diff) + ' percentage points</span>)') + ' · Attendance ' + Calc.attendance(y.attendance).rate + '%</li>' +
           (added.length ? '<li>New subjects: ' + added.join(', ') + '</li>' : '') +
           (started.length ? '<li>Activities started: ' + esc(started.join(', ')) + '</li>' : '') +
           y.achievements.map((a) => '<li>🏅 ' + esc(a.title) + '</li>').join('') +

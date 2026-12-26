@@ -158,7 +158,7 @@
         '<div class="grid two">' +
         card('Marks in Grade ' + grade, teacher ? '<form id="marks-form">' + marksTable + '<button class="btn">Save marks</button></form>' : marksTable) +
         card('Attendance register', (teacher
-          ? '<form id="attendance-form" class="form row"><label>Date<input type="date" name="date" required min="' + year.year + '-01-01" max="' + (year.year === D.CURRENT_YEAR ? D.TODAY : year.year + '-12-31') + '" value="' + (year.year === D.CURRENT_YEAR ? D.TODAY : lastDate) + '"></label>' +
+          ? '<form id="attendance-form" class="form row"><label>Date<input type="date" name="date" required min="' + year.year + '-01-01" max="' + (year.year === D.CURRENT_YEAR ? D.todayISO() : year.year + '-12-31') + '" value="' + (year.year === D.CURRENT_YEAR ? D.todayISO() : lastDate) + '"></label>' +
           '<label>Status<select name="status"><option value="P">Present</option><option value="L">Late</option><option value="A">Absent</option></select></label><button class="btn">Record attendance</button></form>' : '') +
           '<p class="muted">Latest entries</p>' + table(['Date', 'Status'], recent)) + '</div>' +
         card('Marks by subject and year (%)', history) +

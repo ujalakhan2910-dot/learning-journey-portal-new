@@ -172,5 +172,14 @@
     }));
   }
 
-  window.LJData = { CURRENT_YEAR, TODAY, SUBJECTS, CORE_SKILLS, SKILLS, MILESTONES, MAX_GRADE: 10, buildStudents };
+  // Real date on the user's computer (local time, not UTC). Used for new entries.
+  // Falls back to the demo's last day if the computer's clock is outside the demo year.
+  function todayISO() {
+    const n = new Date();
+    const p = (x) => String(x).padStart(2, '0');
+    const iso = n.getFullYear() + '-' + p(n.getMonth() + 1) + '-' + p(n.getDate());
+    return n.getFullYear() === CURRENT_YEAR ? iso : TODAY;
+  }
+
+  window.LJData = { CURRENT_YEAR, TODAY, todayISO, SUBJECTS, CORE_SKILLS, SKILLS, MILESTONES, MAX_GRADE: 10, buildStudents };
 })();

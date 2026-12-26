@@ -180,7 +180,7 @@
     } else if (formId === 'feedback-form') {
       const text = data.text.trim();
       if (!text) { toast('Please write some feedback.'); return; }
-      const today = year.year === D.CURRENT_YEAR ? D.TODAY : year.year + '-12-31';
+      const today = year.year === D.CURRENT_YEAR ? D.todayISO() : year.year + '-12-31';
       year.feedback.push({ id: 'fb' + Date.now(), date: today, teacher: 'Teacher', text });
       save('Feedback added.');
     }
